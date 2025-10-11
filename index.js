@@ -47,13 +47,25 @@ hamburger.addEventListener("click", () => {
 
 // API Toggle 
 let product_API = "https://dummyjson.com/products";
-let container = document.querySelector(".container");
+let container = document.querySelector(".container"); 
+
+
+// Array of custom images
+let customImages = [
+  "https://tse1.mm.bing.net/th/id/OIP.Zixub6c2zTWPRMTbh1zoZAHaHa?cb=12&pid=ImgDet&w=474&h=474&rs=1&o=7&rm=3",
+  "https://img.tobi.com/product_images/md/2/ivory-tell-me-it-all-keyhole-crop-tank-top.jpg",
+  "https://cdn.create.vista.com/downloads/5212e4f2-ec88-4094-a3d7-1c283bde652c_1024.jpeg",
+  "https://www.shoecity.co.za/cdn/shop/files/Shoe_City_March_25_Web_Banners_Mobile-07_1.jpg?v=1743402232",
+  "https://tse2.mm.bing.net/th/id/OIP.MORTzjttR2tgQAZfyyLg0QHaIV?cb=12&rs=1&pid=ImgDetMain&o=7&rm=3",
+  "https://tse1.mm.bing.net/th/id/OIP.t89w8fvB-N9r5ckhXx0YrQHaLH?cb=12&w=600&h=900&rs=1&pid=ImgDetMain&o=7&rm=3",
+  "https://di2ponv0v5otw.cloudfront.net/posts/2022/06/23/62b455953cda887ae4e02a8a/m_62b455b0008b995c7ef39895.jpg"
+]; 
 
 let products = async () => {
   let productData = await fetch(product_API);
   let product_res = await productData.json();
 
-  product_res.products.forEach((item) => {
+  product_res.products.forEach((item , index) => {
     let div = document.createElement("div");
     div.classList.add("item");
     container.append(div);
@@ -86,6 +98,25 @@ let products = async () => {
     img.alt = item.title;
 
     div.append(img, title, description, price, stock, addtocart, buy);
+
+
+
+// 🔹 Insert custom image after every 4 items
+    if ((index + 1) % 4 === 0) {
+      let customDiv = document.createElement("div");
+      customDiv.classList.add("custom-item");
+
+      // Pick image from array cyclically
+      let customImg = document.createElement("img");
+      customImg.src = customImages[Math.floor(index / 5) % customImages.length];
+      customImg.alt = "Custom Banner";
+
+      customDiv.appendChild(customImg);
+      container.appendChild(customDiv);
+    }
+
+
+
   
     //buy function calling
 

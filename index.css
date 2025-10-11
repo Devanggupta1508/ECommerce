@@ -10,6 +10,15 @@ a {
   color: black;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+}
+
+
 /* Navbar */
 nav {
   display: flex;
@@ -18,8 +27,9 @@ nav {
   padding: 0 40px;
   height: 10vh;
   width:96%;
-  background-color: rgb(235, 240, 240);
-  border-bottom: 2px solid black;
+  background-color: white;
+  font-weight: 700;
+
 
   position: sticky;
   top: 0;
@@ -48,7 +58,7 @@ nav h1 {
 }
 
 nav input {
-  width: 30vw;
+  width: 32vw;
   height: 4vh;
   font-size: 16px;
   border: none;
@@ -214,10 +224,10 @@ nav li {
 
 .item img {
   width: 100%;
-  height: 40vh;
+  height: 50vh;
   object-fit: cover;
   border-radius: 8px;
-  box-shadow: black 1px 1px 1px 1px;
+  border: none;
 }
 
 .item h4 {
@@ -282,15 +292,6 @@ nav li {
   color: #cb1abf;
 }
 
-/* Footer */
-footer {
-  width: 100%;
-  background-color: #ccc;
-  text-align: center;
-  padding: 20px;
-  margin-top: 30px;
-}
-
 /* ✅ Mobile Responsive */
 /* ✅ Mobile Responsive */
 @media (max-width: 768px) {
@@ -344,18 +345,300 @@ footer {
 
   /* Products full width */
   .item {
-    width: 90%;
+    width: 32%;
+    height:10%;
+  }
+
+  .item p {
+    font-size: 8px;
+  }
+
+  .item h4{
+    font-size: 10px;
+  }
+
+  .item img{
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border: none;
   }
 
   .cart, .buy {
-    width: 45%;
-    margin: 10px auto;
-    display: inline-block;
+    width: 100px;
+    font-size: 12px;
+    margin: 0;
+    padding: 1px;
+    display: inline;
+    margin-top: 4px;
   }
 
-  footer {
-    font-size: 14px;
-  }
+  
+
+ 
+
+ 
+ 
+
+
+
+
+
 }
 
 
+.heroSection img {
+  width: 97%;
+  height: 800px;        /* fix a height in px for better control */
+    /* this crops the image nicely */
+  border-radius: 20px;  /* optional - gives smooth corners */
+  margin-left: 40px;
+}
+
+
+.banner-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: white;
+  text-align: center;
+  font-family: 'Poppins', sans-serif;
+}
+
+.banner-text h1 {
+  font-size: 90px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.banner-text p {
+  font-size: 32px;
+  margin-top: 10px;
+  font-weight: 400;
+}
+
+.heroSection button{
+  width: 250px;
+  height: 50px;
+  border-radius: 20px;
+  font-weight: 900;
+   background-color: rgb(57, 107, 57);
+   color: #ddd;
+   border: 0px;
+   font-size: 30px;
+   cursor: pointer;
+
+}
+
+
+
+.heroSection button span {
+  display: none;
+  transition: all 0.3s ease;
+}
+
+.heroSection button:hover span {
+  display: inline;
+  margin-left: 5px;
+}
+
+
+/* custom img add */
+.custom-item img{
+  height: 75vh;
+  width: 20vw;
+}
+
+.heroTagLine .tagIcon {
+  font-size: 100px;
+  color: black; 
+}
+
+.heroTagLine{
+  display: flex;
+flex-direction: row;
+justify-content: space-evenly;
+margin: 15px;
+}
+
+.heroIteam h3{
+  font-size: 40px;
+}
+
+.heroIteam p{
+  font-size: 20px;
+  text-align: center;
+}
+
+@media (max-width: 768px) {
+  
+  .heroTagLine{
+    flex-wrap: wrap;
+  }
+
+  .heroTagLine .tagIcon {
+    font-size: 30px; /* mobile me smaller icon */
+  }
+
+  .heroIteam{
+    width: 100px;
+  }
+
+  .heroIteam h3 {
+    font-size: 20px;
+  }
+
+  .heroIteam p {
+    font-size: 16px;
+  }
+
+
+   .custom-item img{
+  height: 500px;
+  width: 200px;
+}
+
+.banner-text h1 {
+  font-size: 60px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+
+
+}
+
+
+
+
+/* Footer Desktop */
+footer {
+  width: 100%;
+  height: 90vh;
+  background-color: black;
+  color: white;
+  padding: 40px 20px;
+  text-align: center;
+}
+
+footer h1 {
+  font-size: 40px;
+  margin-bottom: 30px;
+}
+
+.footerIteam {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-evenly;
+  margin-bottom: 30px;
+}
+
+.footerIteam div {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+footer h4 {
+  font-size: 30px;
+  margin-bottom: 10px;
+}
+
+footer h6 {
+  font-size: 15px;
+  cursor: pointer;
+}
+
+footer h6:hover {
+  text-decoration: underline white;
+}
+
+/* Footer buttons */
+#email, #signUp {
+  width: 350px;
+  height: 40px;
+  font-size: 20px;
+  border-radius: 5px;
+  cursor: pointer;
+  margin: 10px 0;
+}
+
+#email {
+  border: 3px solid white;
+  color: white;
+  background-color: rgb(14, 13, 13);
+}
+
+#signUp {
+  border: 3px solid white;
+  color: black;
+  background-color: white;
+}
+
+#signUp:hover {
+  background-color: black;
+  color: white;
+}
+
+/* Footer icons */
+footer i {
+  font-size: 30px;
+  margin: 10px 20px;
+}
+
+/* Horizontal line */
+footer hr {
+  border-color: white;
+  margin: 20px 0;
+}
+
+/* ====================== */
+/* Mobile Responsive Footer */
+@media (max-width: 768px) {
+  footer {
+    text-align: left;
+    padding: 20px;
+    height: 50%;
+  
+  }
+
+  footer h1 {
+    font-size: 35px;
+    text-align: left;
+    margin-bottom: 20px;
+  }
+
+  .footerIteam {
+    flex-direction: row;
+    gap: 20px;
+    align-items: flex-start;
+  }
+
+  .footerIteam div {
+    width: 100%;
+  }
+
+  footer h4 {
+    font-size: 10px;
+  }
+
+  footer h6 {
+    font-size: 8px;
+  }
+
+  #email, #signUp {
+    width: 100%;
+    font-size: 12px;
+    margin-right: 80px;
+  }
+
+  footer i {
+    font-size:10px;
+    margin: 10px 10px;
+  }
+
+  footer hr {
+    margin: 15px 0;
+  }
+}
